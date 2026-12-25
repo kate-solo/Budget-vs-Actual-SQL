@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 538" width="860" height="538" role="img" aria-label="Share of budget that missed in the same direction three years in a row, by task" font-family="Helvetica, Arial, sans-serif"><rect width="860" height="538" fill="#ffffff"/>
+<text x="20" y="32" font-size="18" font-weight="600" fill="#191919">Care and income support overshoot year after year; waste does not</text>
+<text x="20" y="54" font-size="13" fill="#666666">Share of 2023-2025 spending budget on lines that missed by 5% or more in the same direction all three years</text>
+<rect x="20" y="70" width="12" height="12" rx="2" fill="#257de0"/><text x="38" y="80" font-size="12" fill="#191919">always over budget</text>
+<rect x="170" y="70" width="12" height="12" rx="2" fill="#f47230"/><text x="188" y="80" font-size="12" fill="#191919">always under budget</text>
+<line x1="250.0" x2="250.0" y1="98" y2="498" stroke="#e6e6e6"/><text x="250.0" y="514" font-size="11" fill="#666666" text-anchor="middle">0%</text>
+<line x1="324.3" x2="324.3" y1="98" y2="498" stroke="#e6e6e6"/><text x="324.3" y="514" font-size="11" fill="#666666" text-anchor="middle">10%</text>
+<line x1="398.6" x2="398.6" y1="98" y2="498" stroke="#e6e6e6"/><text x="398.6" y="514" font-size="11" fill="#666666" text-anchor="middle">20%</text>
+<line x1="472.9" x2="472.9" y1="98" y2="498" stroke="#e6e6e6"/><text x="472.9" y="514" font-size="11" fill="#666666" text-anchor="middle">30%</text>
+<line x1="547.1" x2="547.1" y1="98" y2="498" stroke="#e6e6e6"/><text x="547.1" y="514" font-size="11" fill="#666666" text-anchor="middle">40%</text>
+<line x1="621.4" x2="621.4" y1="98" y2="498" stroke="#e6e6e6"/><text x="621.4" y="514" font-size="11" fill="#666666" text-anchor="middle">50%</text>
+<line x1="695.7" x2="695.7" y1="98" y2="498" stroke="#e6e6e6"/><text x="695.7" y="514" font-size="11" fill="#666666" text-anchor="middle">60%</text>
+<line x1="770.0" x2="770.0" y1="98" y2="498" stroke="#e6e6e6"/><text x="770.0" y="514" font-size="11" fill="#666666" text-anchor="middle">70%</text>
+<text x="240" y="118" font-size="12.5" fill="#191919" text-anchor="end">Social support and youth care</text>
+<rect x="250" y="104" width="474.5" height="18" fill="#257de0"/>
+<text x="731.7" y="118" font-size="12" fill="#191919">64%</text>
+<text x="240" y="150" font-size="12.5" fill="#191919" text-anchor="end">Income support</text>
+<rect x="250" y="136" width="425.4" height="18" fill="#257de0"/>
+<text x="682.4" y="150" font-size="12" fill="#191919">57%</text>
+<text x="240" y="182" font-size="12.5" fill="#191919" text-anchor="end">Council and civil registry</text>
+<rect x="250" y="168" width="393.9" height="18" fill="#257de0"/>
+<rect x="645.9" y="168" width="8.5" height="18" fill="#f47230"/>
+<text x="661.4" y="182" font-size="12" fill="#191919">54%</text>
+<text x="240" y="214" font-size="12.5" fill="#191919" text-anchor="end">Treasury and other general items</text>
+<rect x="250" y="200" width="37.2" height="18" fill="#257de0"/>
+<rect x="289.2" y="200" width="294.5" height="18" fill="#f47230"/>
+<text x="590.7" y="214" font-size="12" fill="#191919">45%</text>
+<text x="240" y="246" font-size="12.5" fill="#191919" text-anchor="end">Land development (housing)</text>
+<rect x="250" y="232" width="45.1" height="18" fill="#257de0"/>
+<rect x="297.1" y="232" width="199.5" height="18" fill="#f47230"/>
+<text x="503.6" y="246" font-size="12" fill="#191919">33%</text>
+<text x="240" y="278" font-size="12.5" fill="#191919" text-anchor="end">Planning, housing and building</text>
+<rect x="250" y="264" width="228.7" height="18" fill="#257de0"/>
+<rect x="480.7" y="264" width="12.3" height="18" fill="#f47230"/>
+<text x="500.1" y="278" font-size="12" fill="#191919">33%</text>
+<text x="240" y="310" font-size="12.5" fill="#191919" text-anchor="end">Sheltered and supported work</text>
+<rect x="250" y="296" width="233.2" height="18" fill="#257de0"/>
+<rect x="485.2" y="296" width="5.6" height="18" fill="#f47230"/>
+<text x="497.8" y="310" font-size="12" fill="#191919">32%</text>
+<text x="240" y="342" font-size="12.5" fill="#191919" text-anchor="end">Roads and parking</text>
+<rect x="250" y="328" width="189.2" height="18" fill="#257de0"/>
+<rect x="441.2" y="328" width="9.8" height="18" fill="#f47230"/>
+<text x="458.1" y="342" font-size="12" fill="#191919">27%</text>
+<text x="240" y="374" font-size="12.5" fill="#191919" text-anchor="end">Overhead</text>
+<rect x="250" y="360" width="177.8" height="18" fill="#257de0"/>
+<text x="434.8" y="374" font-size="12" fill="#191919">24%</text>
+<text x="240" y="406" font-size="12.5" fill="#191919" text-anchor="end">Green space and recreation</text>
+<rect x="250" y="392" width="137.7" height="18" fill="#257de0"/>
+<rect x="389.7" y="392" width="3.9" height="18" fill="#f47230"/>
+<text x="400.7" y="406" font-size="12" fill="#191919">19%</text>
+<text x="240" y="438" font-size="12.5" fill="#191919" text-anchor="end">Safety</text>
+<rect x="250" y="424" width="132.2" height="18" fill="#257de0"/>
+<text x="391.4" y="438" font-size="12" fill="#191919">18%</text>
+<text x="240" y="470" font-size="12.5" fill="#191919" text-anchor="end">Waste</text>
+<rect x="250" y="456" width="51.5" height="18" fill="#257de0"/>
+<rect x="303.5" y="456" width="6.1" height="18" fill="#f47230"/>
+<text x="316.6" y="470" font-size="12" fill="#191919">8%</text>
+<text x="20" y="532" font-size="11" fill="#666666">Twelve largest spending areas. Source: CBS Iv3 municipal data, own calculation.</text></svg>

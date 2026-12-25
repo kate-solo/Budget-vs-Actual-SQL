@@ -1,0 +1,9 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: iv3_cells
+      - name: municipality
+      - name: cbs_published_national
+      - name: population

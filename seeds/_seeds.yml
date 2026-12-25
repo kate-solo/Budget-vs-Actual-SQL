@@ -1,0 +1,12 @@
+version: 2
+seeds:
+  - name: task_field
+    description: Every task field code used in 2021-2025 mapped to the group CBS uses in its own published tables.
+    config: {column_types: {task_field: varchar, cbs_group: varchar}}
+    columns:
+      - name: task_field
+        data_tests: [unique, not_null]
+  - name: cbs_task_group
+    description: English names for the 36 CBS groups. `comparable_area` merges the care groups whose booking rules changed in 2023 and 2025.
+  - name: cost_type
+    description: Economic categories grouped into cost and income types a budget owner would recognise.

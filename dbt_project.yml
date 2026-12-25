@@ -1,0 +1,17 @@
+name: budget_vs_actual
+version: "1.0.0"
+config-version: 2
+profile: budget_vs_actual
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+vars:
+  # A deviation smaller than this share of the budget is treated as "on budget".
+  materiality: 0.05
+  first_year: 2023
+  last_year: 2025
+models:
+  budget_vs_actual:
+    staging: {+materialized: view}
+    marts: {+materialized: table}
+    analysis: {+materialized: table}

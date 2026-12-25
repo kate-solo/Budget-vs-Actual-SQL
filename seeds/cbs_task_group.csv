@@ -1,0 +1,37 @@
+cbs_group,task_group,policy_area,comparable_area
+A041551,Council and civil registry,0 Administration,Council and civil registry
+A041552,Overhead,0 Administration,Overhead
+A041553,Local taxes,0 Administration,Local taxes
+A041554,Municipal fund grants,0 Administration,Municipal fund grants
+A041555,Treasury and other general items,0 Administration,Treasury and other general items
+A041556,Reserve transfers,0 Administration,Reserve transfers
+A041557,Result of the year,0 Administration,Result of the year
+A041558,Safety,1 Safety,Safety
+A041560,Roads and parking,2 Transport,Roads and parking
+A041561,Harbours and waterways,2 Transport,Harbours and waterways
+A041562,Public transport,2 Transport,Public transport
+A041564,Economic policy and support,3 Economy,Economic policy and support
+A041565,Business parks,3 Economy,Business parks
+A041567,Education (excl. buildings),4 Education,Education (excl. buildings)
+A041568,School buildings,4 Education,School buildings
+A041570,Sports policy,"5 Sport, culture, recreation",Sports policy
+A041571,Sports facilities,"5 Sport, culture, recreation",Sports facilities
+A041572,Performing arts and participation,"5 Sport, culture, recreation",Performing arts and participation
+A041573,Museums,"5 Sport, culture, recreation",Museums
+A041574,Heritage,"5 Sport, culture, recreation",Heritage
+A041575,Libraries and media,"5 Sport, culture, recreation",Libraries and media
+A041576,Green space and recreation,"5 Sport, culture, recreation",Green space and recreation
+A041578,Community services and access,6 Social domain,Social support and youth care
+A041579,Income support,6 Social domain,Income support
+A041580,Sheltered and supported work,6 Social domain,Sheltered and supported work
+A041581,Aids and home adaptations,6 Social domain,Social support and youth care
+A041582,Adult support services,6 Social domain,Social support and youth care
+A041583,Youth care services,6 Social domain,Social support and youth care
+A041584,Adult shelter and protected living,6 Social domain,Social support and youth care
+A041585,Youth protection,6 Social domain,Social support and youth care
+A041587,Public health,7 Health and environment,Public health
+A041588,Sewerage,7 Health and environment,Sewerage
+A041589,Waste,7 Health and environment,Waste
+A041590,Environment and cemeteries,7 Health and environment,Environment and cemeteries
+A041592,Land development (housing),8 Housing and planning,Land development (housing)
+A041593,"Planning, housing and building",8 Housing and planning,"Planning, housing and building"

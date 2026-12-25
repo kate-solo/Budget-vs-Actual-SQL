@@ -1,0 +1,16 @@
+.venv/
+data/raw/
+data/*.duckdb
+*.duckdb.wal
+target/
+logs/
+dbt_packages/
+node_modules/
+__pycache__/
+.DS_Store
+.user.yml
+INTERVIEW.md
+# Power BI local state
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+dbt_internal_packages/

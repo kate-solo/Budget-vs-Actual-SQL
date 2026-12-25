@@ -1,0 +1,44 @@
+category_prefix,cost_type,is_reserve_transfer
+L1.1,Own staff,false
+L2.1,Taxes paid,false
+L3.1,Purchased goods and services,false
+L3.2,Purchased goods and services,false
+L3.3,Purchased goods and services,false
+L3.4,Care and benefits in kind,false
+L3.5,Hired staff,false
+L3.8,Purchased goods and services,false
+L4.1,Cash benefits,false
+L4.2,Subsidies,false
+L4.3,Transfers to other bodies,false
+L4.4,Investment contributions,false
+L4.5,Investment contributions,false
+L4.6,Investment contributions,false
+L5.1,Interest,false
+L6.1,Financial transactions,false
+L7.1,Reserve transfers,true
+L7.2,Provisions,false
+L7.3,Depreciation,false
+L7.4,Internal interest charge,false
+L7.5,Other internal settlements,false
+B2.2,Taxes received,false
+B3.1,Sale of land,false
+B3.2,Sale of goods and services,false
+B3.3,Rents and leases,false
+B3.4,Client contributions,false
+B3.5,Staff lent out,false
+B3.6,Rents and leases,false
+B3.7,Fees and charges,false
+B3.8,Sale of goods and services,false
+B4.1,Recovered benefits,false
+B4.3,Grants and transfers received,false
+B4.4,Investment contributions received,false
+B4.5,Investment contributions received,false
+B4.6,Investment contributions received,false
+B5.1,Interest and dividends,false
+B5.2,Interest and dividends,false
+B6.1,Financial transactions,false
+B7.1,Reserve transfers,true
+B7.2,Provisions,false
+B7.3,Depreciation,false
+B7.4,Internal interest charge,false
+B7.5,Other internal settlements,false

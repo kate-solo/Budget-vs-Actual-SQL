@@ -1,0 +1,3 @@
+line_group,budget_lines,budget_eur,actual_eur,corrected_budget_eur,abs_error_budget_eur,abs_error_corrected_eur,error_reduction
+missed the same way in both earlier years,3985,42312046000.0,45550298000.0,47889785432.13417,6789922000.0,6047648353.827892,0.10931990767671673
+no repeat miss,4719,34849569000.0,36510462000.0,35857235586.791885,4956887000.0,5033101877.236963,-0.015375552688000171

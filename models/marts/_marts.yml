@@ -1,0 +1,31 @@
+version: 2
+models:
+  - name: dim_municipality
+    columns:
+      - name: municipality_code
+        data_tests: [unique, not_null]
+  - name: dim_task
+    columns:
+      - name: task_key
+        data_tests: [unique, not_null]
+  - name: dim_cost_type
+    columns:
+      - name: cost_type_key
+        data_tests: [unique, not_null]
+  - name: dim_year
+    columns:
+      - name: year
+        data_tests: [unique, not_null]
+  - name: fact_budget_line
+    columns:
+      - name: task_key            # null would mean an unmapped CBS code
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_task'), field: task_key}}
+      - name: cost_type_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_cost_type'), field: cost_type_key}}
+      - name: municipality_code
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_municipality'), field: municipality_code}}

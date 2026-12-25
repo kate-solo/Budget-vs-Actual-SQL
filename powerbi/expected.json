@@ -1,0 +1,85 @@
+{
+  "tolerance": "EUR measures: 1 EUR; ratios: 0.000001",
+  "contexts": {
+    "No filter (all years)": {
+      "Cost Budget": 345631363000.0,
+      "Cost Actual": 373770092000.0,
+      "Cost Variance": 28138729000.0,
+      "Cost Variance %": 0.08141254530770115,
+      "Cost Variance per Resident": 320.1121353177618,
+      "Income Budget": 341736602000.0,
+      "Income Actual": 385651909000.0,
+      "Income Variance": 43915307000.0,
+      "Result Effect": 15776578000.0,
+      "Municipalities": 356
+    },
+    "Year = 2025": {
+      "Cost Budget": 79543000000.0,
+      "Cost Actual": 84808394000.0,
+      "Cost Variance": 5265394000.0,
+      "Cost Variance %": 0.06619556717750148,
+      "Cost Variance per Resident": 294.7301215770134,
+      "Income Budget": 78821359000.0,
+      "Income Actual": 87589775000.0,
+      "Income Variance": 8768416000.0,
+      "Result Effect": 3503022000.0,
+      "Municipalities": 336,
+      "Repeat Miss Share": 0.39900615878176326,
+      "Repeat Overspend Share": 0.3626513578919133
+    },
+    "Year = 2024": {
+      "Cost Budget": 74472220000.0,
+      "Cost Actual": 80677845000.0,
+      "Cost Variance": 6205625000.0,
+      "Cost Variance %": 0.08332805172183667,
+      "Cost Variance per Resident": 347.5095482702067,
+      "Income Budget": 73818066000.0,
+      "Income Actual": 82660848000.0,
+      "Income Variance": 8842782000.0,
+      "Result Effect": 2637157000.0,
+      "Municipalities": 340,
+      "Repeat Miss Share": 0.4091342157996922,
+      "Repeat Overspend Share": 0.37374672475497406
+    },
+    "Year = 2025, Comparable Area = Income support": {
+      "Cost Budget": 9684725000.0,
+      "Cost Actual": 10725125000.0,
+      "Cost Variance": 1040400000.0,
+      "Cost Variance %": 0.10742690164150247,
+      "Cost Variance per Resident": 58.236329226022725,
+      "Income Budget": 7171333000.0,
+      "Income Actual": 8183680000.0,
+      "Income Variance": 1012347000.0,
+      "Result Effect": -28053000.0,
+      "Municipalities": 336,
+      "Repeat Miss Share": 0.5727127215233627,
+      "Repeat Overspend Share": 0.5727127215233627
+    },
+    "Year = 2025, Size Class = 4. 100,000 and over": {
+      "Cost Budget": 38359052000.0,
+      "Cost Actual": 40491107000.0,
+      "Cost Variance": 2132055000.0,
+      "Cost Variance %": 0.0555815352266787,
+      "Cost Variance per Resident": 310.0339341709656,
+      "Income Budget": 37871026000.0,
+      "Income Actual": 41378312000.0,
+      "Income Variance": 3507286000.0,
+      "Result Effect": 1375231000.0,
+      "Municipalities": 32,
+      "Repeat Miss Share": 0.395413884126412,
+      "Repeat Overspend Share": 0.3647841689228324
+    },
+    "Year = 2025, Cost Type = Hired staff": {
+      "Cost Budget": 1044490000.0,
+      "Cost Actual": 3046649000.0,
+      "Cost Variance": 2002159000.0,
+      "Cost Variance %": 1.9168771362100163,
+      "Cost Variance per Resident": 112.07073307078474,
+      "Income Budget": null,
+      "Income Actual": null,
+      "Income Variance": null,
+      "Result Effect": -2002159000.0,
+      "Municipalities": 336
+    }
+  }
+}
