@@ -23,11 +23,12 @@
                       "Entity": "Line History"
                     }
                   },
-                  "Property": "Repeat Overspend Share"
+                  "Property": "Repeat Overspend Label"
                 }
               },
-              "queryRef": "Line History.Repeat Overspend Share",
-              "nativeQueryRef": "Repeat Overspend Share"
+              "queryRef": "Line History.Repeat Overspend Label",
+              "nativeQueryRef": "Repeat Overspend Label",
+              "displayName": "Repeat Overspend Share"
             }
           ]
         }
@@ -279,7 +280,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Key figure: in 2025 the repeat overspend share is 36%.'"
+                  "Value": "'Key figure: in 2025 the repeat overspend share is 36%. It starts in 2023.'"
                 }
               }
             }

@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Headline figures: 2025, all municipalities; no value before 2023, three years are needed",
+                    "value": "Headline figures: 2025, all municipalities",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -41,7 +41,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Headline figures: 2025, all municipalities; no value before 2023, three years are needed'"
+                  "Value": "'Headline figures: 2025, all municipalities'"
                 }
               }
             }

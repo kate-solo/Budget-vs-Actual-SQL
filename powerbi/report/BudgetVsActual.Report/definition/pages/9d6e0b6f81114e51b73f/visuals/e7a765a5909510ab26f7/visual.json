@@ -23,11 +23,12 @@
                       "Entity": "Line History"
                     }
                   },
-                  "Property": "Repeat Miss Share"
+                  "Property": "Repeat Miss Label"
                 }
               },
-              "queryRef": "Line History.Repeat Miss Share",
-              "nativeQueryRef": "Repeat Miss Share"
+              "queryRef": "Line History.Repeat Miss Label",
+              "nativeQueryRef": "Repeat Miss Label",
+              "displayName": "Repeat Miss Share"
             }
           ]
         }
@@ -279,7 +280,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Key figure: in 2025 the repeat miss share is 40%.'"
+                  "Value": "'Key figure: in 2025 the repeat miss share is 40%. It starts in 2023.'"
                 }
               }
             }

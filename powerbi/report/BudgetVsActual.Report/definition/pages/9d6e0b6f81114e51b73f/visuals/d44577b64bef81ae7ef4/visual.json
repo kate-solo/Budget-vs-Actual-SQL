@@ -42,11 +42,11 @@
                       "Entity": "Line History"
                     }
                   },
-                  "Property": "Repeat Miss Share"
+                  "Property": "Area Chart Value"
                 }
               },
-              "queryRef": "Line History.Repeat Miss Share",
-              "nativeQueryRef": "Repeat Miss Share"
+              "queryRef": "Line History.Area Chart Value",
+              "nativeQueryRef": "Area Chart Value"
             }
           ]
         },
@@ -60,11 +60,39 @@
                       "Entity": "Line History"
                     }
                   },
+                  "Property": "Repeat Miss Share"
+                }
+              },
+              "queryRef": "Line History.Repeat Miss Share",
+              "nativeQueryRef": "Repeat Miss Share"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Line History"
+                    }
+                  },
                   "Property": "Repeat Overspend Share"
                 }
               },
               "queryRef": "Line History.Repeat Overspend Share",
               "nativeQueryRef": "Repeat Overspend Share"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Budget Lines"
+                    }
+                  },
+                  "Property": "Cost Variance"
+                }
+              },
+              "queryRef": "Budget Lines.Cost Variance",
+              "nativeQueryRef": "Cost Variance"
             }
           ]
         }
@@ -79,7 +107,7 @@
                     "Entity": "Line History"
                   }
                 },
-                "Property": "Repeat Miss Share"
+                "Property": "Area Chart Value"
               }
             },
             "direction": "Descending"
@@ -92,17 +120,31 @@
       "dataPoint": [
         {
           "properties": {
-            "defaultColor": {
+            "fill": {
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#14a89a'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Line History"
+                        }
+                      },
+                      "Property": "Area Chart Colour"
                     }
                   }
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
           }
         }
       ],
@@ -120,6 +162,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'OutsideEnd'"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -154,7 +203,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bar chart of repeat miss share by comparable area. In 2025 Municipal fund (82%) and Public transport (78%) repeat most; Waste (8%) least.'"
+                  "Value": "'Bar chart by comparable area. From 2023 it shows the repeat miss share; in 2025 Municipal fund (82%) and Public transport (78%) repeat most, Waste (8%) least. For 2021 and 2022 it shows the cost variance, because the repeat test needs three years.'"
                 }
               }
             }
@@ -173,8 +222,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Which areas repeat?'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Line History"
+                    }
+                  },
+                  "Property": "Area Chart Title"
                 }
               }
             }
@@ -296,8 +350,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Repeat Miss Share, 29 areas'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Line History"
+                    }
+                  },
+                  "Property": "Area Chart Note"
                 }
               }
             }

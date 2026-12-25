@@ -33,6 +33,38 @@ table 'Line History'
 		formatString: 0%
 		lineageTag: f01342f4-fc52-45c8-8909-f9abbe1fd6c8
 
+	/// Display only: Repeat Miss Share from 2023; Cost Variance in EUR million for 2021 and 2022, when three years of history do not exist yet.
+	measure 'Area Chart Value' = IF ( MAX ( 'Year'[Year] ) < 2023, DIVIDE ( [Cost Variance], 1000000 ), [Repeat Miss Share] )
+		displayFolder: Display
+		lineageTag: ad5c4cea-1538-4747-aa3a-2e08d94b4733
+
+		formatStringDefinition = IF ( MAX ( 'Year'[Year] ) < 2023, "€#,0\M;-€#,0\M", "0%" )
+
+	/// Display only: teal for the repeat miss share, blue over budget, orange under budget.
+	measure 'Area Chart Colour' = IF ( MAX ( 'Year'[Year] ) < 2023, IF ( [Cost Variance] < 0, "#f47230", "#257de0" ), "#14a89a" )
+		displayFolder: Display
+		lineageTag: 1324e8f8-c826-4396-b2aa-5562f36113fb
+
+	/// Display only.
+	measure 'Area Chart Title' = IF ( MAX ( 'Year'[Year] ) < 2023, "Which areas missed?", "Which areas repeat?" )
+		displayFolder: Display
+		lineageTag: 8bb8a29b-d27f-408f-865b-28619dd2fcff
+
+	/// Display only.
+	measure 'Area Chart Note' = IF ( MAX ( 'Year'[Year] ) < 2023, "Cost Variance. Repeats show from 2023, after three years of data", "Repeat Miss Share, 29 areas" )
+		displayFolder: Display
+		lineageTag: 9157dfc6-b32e-42fa-b23a-41dcd65f19ee
+
+	/// Display only: text for the figure tile.
+	measure 'Repeat Miss Label' = IF ( ISBLANK ( [Repeat Miss Share] ), "From 2023", FORMAT ( [Repeat Miss Share], "0%" ) )
+		displayFolder: Display
+		lineageTag: 03056430-76da-4156-a593-2341277eef9e
+
+	/// Display only: text for the figure tile.
+	measure 'Repeat Overspend Label' = IF ( ISBLANK ( [Repeat Overspend Share] ), "From 2023", FORMAT ( [Repeat Overspend Share], "0%" ) )
+		displayFolder: Display
+		lineageTag: 23191dfa-0937-4e07-af1c-1ff5e0bcd473
+
 	column Year
 		dataType: int64
 		isHidden
