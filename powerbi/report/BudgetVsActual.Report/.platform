@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "BudgetVsActual"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0f2014e4-5a31-4293-a10e-5239cd58ae64"
+  }
+}

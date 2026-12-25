@@ -11,6 +11,5 @@ __pycache__/
 .user.yml
 INTERVIEW.md
 # Power BI local state
-**/.pbi/localSettings.json
-**/.pbi/cache.abf
+**/.pbi/
 dbt_internal_packages/

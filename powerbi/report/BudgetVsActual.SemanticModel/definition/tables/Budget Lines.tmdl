@@ -1,0 +1,103 @@
+/// Budget and actual per year, municipality, task and cost type, in whole euros.
+table 'Budget Lines'
+	lineageTag: 1081474d-a14e-4a85-884a-79aa6f103513
+
+	/// What the councils planned to spend.
+	measure 'Cost Budget' = CALCULATE ( SUM ( 'Budget Lines'[Budget EUR] ), KEEPFILTERS ( 'Cost Type'[Side] = "cost" ) )
+		formatString: €#,0
+		lineageTag: c1155774-2dac-41cf-ac44-bfd1da3f83b5
+
+	/// What was spent.
+	measure 'Cost Actual' = CALCULATE ( SUM ( 'Budget Lines'[Actual EUR] ), KEEPFILTERS ( 'Cost Type'[Side] = "cost" ) )
+		formatString: €#,0
+		lineageTag: 2adf4c3b-baa1-4978-9f1b-b0f5cc888dff
+
+	/// Spent minus planned; positive means overspend.
+	measure 'Cost Variance' = [Cost Actual] - [Cost Budget]
+		formatString: €#,0
+		lineageTag: a238038f-4f62-4db2-b0c7-f2db9ed03b1e
+
+	/// Overspend as a share of the plan.
+	measure 'Cost Variance %' = DIVIDE ( [Cost Variance], [Cost Budget] )
+		formatString: 0.0%
+		lineageTag: 600803be-5917-4f82-9ebe-51fae5f4f54b
+
+	/// Overspend per inhabitant.
+	measure 'Cost Variance per Resident' = DIVIDE ( [Cost Variance], SUM ( Population[Population] ) )
+		formatString: €#,0
+		lineageTag: 4e47c3ad-2d97-4fd6-bd31-3902a4ef59e4
+
+	/// Planned income.
+	measure 'Income Budget' = CALCULATE ( SUM ( 'Budget Lines'[Budget EUR] ), KEEPFILTERS ( 'Cost Type'[Side] = "income" ) )
+		formatString: €#,0
+		lineageTag: 84340b2a-ba08-434b-8da3-0815e3b5bdd9
+
+	/// Income received.
+	measure 'Income Actual' = CALCULATE ( SUM ( 'Budget Lines'[Actual EUR] ), KEEPFILTERS ( 'Cost Type'[Side] = "income" ) )
+		formatString: €#,0
+		lineageTag: 997fb75f-576f-4ac6-b6d1-165b477550f9
+
+	/// Received minus planned.
+	measure 'Income Variance' = [Income Actual] - [Income Budget]
+		formatString: €#,0
+		lineageTag: 022fe607-506f-47d9-96ff-6b905ec59b34
+
+	/// Effect on the municipal result; positive is favourable.
+	measure 'Result Effect' = [Income Variance] - [Cost Variance]
+		formatString: €#,0
+		lineageTag: d87d6ec5-7a41-40ac-8c50-c57f52fd3da5
+
+	column Year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0ffb3f83-5230-4e47-883b-0a38139928bd
+		summarizeBy: none
+		sourceColumn: Year
+
+	column 'Municipality Code'
+		dataType: string
+		isHidden
+		lineageTag: b9cdf2e5-a74d-4ccc-88e2-2894a58cef03
+		summarizeBy: none
+		sourceColumn: Municipality Code
+
+	column 'Task Key'
+		dataType: string
+		isHidden
+		lineageTag: 319d9822-fd67-4029-8631-2e6424bd0be5
+		summarizeBy: none
+		sourceColumn: Task Key
+
+	column 'Cost Type Key'
+		dataType: string
+		isHidden
+		lineageTag: 74c2cad0-c10a-45a4-9402-3b47e173e7e7
+		summarizeBy: none
+		sourceColumn: Cost Type Key
+
+	column 'Budget EUR'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 45ab20c0-fcf2-407c-9a02-3a9d475061a2
+		summarizeBy: none
+		sourceColumn: Budget EUR
+
+	column 'Actual EUR'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 094badd9-6502-4991-ba07-ef0e9dfc4aa4
+		summarizeBy: none
+		sourceColumn: Actual EUR
+
+	partition 'Budget Lines' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Budget Lines.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Year", Int64.Type}, {"Municipality Code", type text}, {"Task Key", type text}, {"Cost Type Key", type text}, {"Budget EUR", Int64.Type}, {"Actual EUR", Int64.Type}})
+				in
+				    Typed
+

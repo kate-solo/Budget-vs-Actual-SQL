@@ -1,0 +1,42 @@
+/// One row per municipality, with its population size class.
+table Municipality
+	lineageTag: dc39dfc1-97e4-4b1f-bc8c-2896a07ca7cd
+
+	column 'Municipality Code'
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 5e0b630b-8b0a-4005-9404-58564402e2ea
+		summarizeBy: none
+		sourceColumn: Municipality Code
+
+	column Municipality
+		dataType: string
+		lineageTag: 882b50ef-27e7-47c2-a6fa-c7f75ecb1daf
+		summarizeBy: none
+		sourceColumn: Municipality
+
+	column 'Size Class'
+		dataType: string
+		lineageTag: bd861e0c-bf42-4a63-9053-3e4e09b29a83
+		summarizeBy: none
+		sourceColumn: Size Class
+
+	/// Short display name of Size Class, for chart labels only; no measure uses it.
+	column Size
+		dataType: string
+		lineageTag: f172dd8a-51d3-4d8f-b54c-bc555b04405b
+		summarizeBy: none
+		sourceColumn: Size
+		sortByColumn: 'Size Class'
+
+	partition Municipality = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Municipality.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Municipality Code", type text}, {"Municipality", type text}, {"Size Class", type text}}),
+				    Short = Table.AddColumn(Typed, "Size", each Record.FieldOrDefault([#"1. Under 25,000" = "Under 25k", #"2. 25,000 - 50,000" = "25-50k", #"3. 50,000 - 100,000" = "50-100k", #"4. 100,000 and over" = "100k+"], [Size Class], [Size Class]), type text)
+				in
+				    Short
+

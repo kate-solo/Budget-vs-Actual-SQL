@@ -72,7 +72,12 @@ python ingest/load.py && dbt build --profiles-dir .
 python scripts/export_results.py
 ```
 
-Power BI report: in progress. The data package and measure definitions are in [`powerbi/`](powerbi/).
+## Power BI report
+
+[![First page of the Power BI report, one year after another; in 2025 costs ended 6.6% over budget](docs/powerbi-demo.gif)](docs/powerbi-1.png)
+
+Open `powerbi/report/BudgetVsActual.pbix` in Power BI Desktop: the data is inside. To use the project version, open `powerbi/report/BudgetVsActual.pbip`, set the `DataFolder` parameter to your local `powerbi/data/` folder and refresh.
+All pages: [year end](docs/powerbi-1.png), [cost types](docs/powerbi-2.png), [repeat misses](docs/powerbi-3.png). Model and measures: [`powerbi/`](powerbi/).
 
 ## Data and licence
 

@@ -1,0 +1,40 @@
+relationship 'Budget Lines to Year'
+	fromColumn: 'Budget Lines'.Year
+	toColumn: Year.Year
+
+relationship 'Population to Year'
+	fromColumn: Population.Year
+	toColumn: Year.Year
+
+relationship 'Line History to Year'
+	fromColumn: 'Line History'.Year
+	toColumn: Year.Year
+
+relationship 'Budget Lines to Municipality'
+	fromColumn: 'Budget Lines'.'Municipality Code'
+	toColumn: Municipality.'Municipality Code'
+
+relationship 'Population to Municipality'
+	fromColumn: Population.'Municipality Code'
+	toColumn: Municipality.'Municipality Code'
+
+relationship 'Line History to Municipality'
+	fromColumn: 'Line History'.'Municipality Code'
+	toColumn: Municipality.'Municipality Code'
+
+relationship 'Task to Comparable Area'
+	fromColumn: Task.'Comparable Area'
+	toColumn: 'Comparable Area'.'Comparable Area'
+
+relationship 'Line History to Comparable Area'
+	fromColumn: 'Line History'.'Comparable Area'
+	toColumn: 'Comparable Area'.'Comparable Area'
+
+relationship 'Budget Lines to Task'
+	fromColumn: 'Budget Lines'.'Task Key'
+	toColumn: Task.'Task Key'
+
+relationship 'Budget Lines to Cost Type'
+	fromColumn: 'Budget Lines'.'Cost Type Key'
+	toColumn: 'Cost Type'.'Cost Type Key'
+

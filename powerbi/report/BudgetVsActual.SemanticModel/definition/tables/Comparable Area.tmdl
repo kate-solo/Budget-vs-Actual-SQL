@@ -1,0 +1,28 @@
+/// 29 task areas that keep their meaning over the years.
+table 'Comparable Area'
+	lineageTag: b9369834-c600-4ab3-977d-d31aa96d5370
+
+	column 'Comparable Area'
+		dataType: string
+		isKey
+		lineageTag: e6093a96-a57d-4c8f-b901-ad895f0f223f
+		summarizeBy: none
+		sourceColumn: Comparable Area
+
+	/// Short display name of Comparable Area, for chart labels only; no measure uses it.
+	column 'Area Short'
+		dataType: string
+		lineageTag: cba875a9-ba6a-40a2-809f-ca8812f36fd8
+		summarizeBy: none
+		sourceColumn: Area Short
+
+	partition 'Comparable Area' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Comparable Area.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Comparable Area", type text}}),
+				    Short = Table.AddColumn(Typed, "Area Short", each Record.FieldOrDefault([#"Council and civil registry" = "Council", #"Treasury and other general items" = "Treasury", #"Municipal fund grants" = "Municipal fund", #"Harbours and waterways" = "Harbours", #"Economic policy and support" = "Economic policy", #"Education (excl. buildings)" = "Education", #"Performing arts and participation" = "Performing arts", #"Libraries and media" = "Libraries", #"Green space and recreation" = "Green space", #"Community services and access" = "Community services", #"Sheltered and supported work" = "Supported work", #"Aids and home adaptations" = "Home aids", #"Adult support services" = "Adult support", #"Youth care services" = "Youth care", #"Adult shelter and protected living" = "Adult shelter", #"Environment and cemeteries" = "Environment", #"Land development (housing)" = "Land for housing", #"Planning, housing and building" = "Planning, building", #"Roads and parking" = "Roads", #"Social support and youth care" = "Social and youth care"], [Comparable Area], [Comparable Area]), type text)
+				in
+				    Short
+

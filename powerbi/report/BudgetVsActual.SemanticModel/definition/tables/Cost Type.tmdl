@@ -1,0 +1,41 @@
+/// One row per side (cost or income) and economic type.
+table 'Cost Type'
+	lineageTag: f2c34767-db8f-42fe-9cc7-fdd8ac8847ae
+
+	column 'Cost Type Key'
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: cc68612a-ef0b-400d-be70-2d431f57b2ad
+		summarizeBy: none
+		sourceColumn: Cost Type Key
+
+	column Side
+		dataType: string
+		lineageTag: b910bc85-4be1-4ec6-a1d7-452f34d7b5ec
+		summarizeBy: none
+		sourceColumn: Side
+
+	column 'Cost Type'
+		dataType: string
+		lineageTag: d9da370a-f9ce-4511-be79-fbb79e0f86d9
+		summarizeBy: none
+		sourceColumn: Cost Type
+
+	/// Short display name of Cost Type, for chart labels only; no measure uses it.
+	column 'Cost Type Short'
+		dataType: string
+		lineageTag: f00786b8-3330-4f19-a7cc-c8c7f4e4eeac
+		summarizeBy: none
+		sourceColumn: Cost Type Short
+
+	partition 'Cost Type' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Cost Type.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Cost Type Key", type text}, {"Side", type text}, {"Cost Type", type text}}),
+				    Short = Table.AddColumn(Typed, "Cost Type Short", each Record.FieldOrDefault([#"Care and benefits in kind" = "Care in kind", #"Internal interest charge" = "Internal interest", #"Investment contributions" = "Investment grants", #"Other internal settlements" = "Internal charges", #"Purchased goods and services" = "Goods and services", #"Transfers to other bodies" = "Transfers", #"Financial transactions" = "Financial items"], [Cost Type], [Cost Type]), type text)
+				in
+				    Short
+

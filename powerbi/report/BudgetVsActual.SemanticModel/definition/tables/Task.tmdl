@@ -1,0 +1,48 @@
+/// One row per CBS task group; belongs to one Comparable Area.
+table Task
+	lineageTag: 87cb4605-210c-49ec-99a2-150624d45b3f
+
+	column 'Task Key'
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 3ccda485-1714-4d7e-b2a1-6a8e00570b25
+		summarizeBy: none
+		sourceColumn: Task Key
+
+	column Task
+		dataType: string
+		lineageTag: 20fabd55-725d-4503-9c04-029c6b2a75b5
+		summarizeBy: none
+		sourceColumn: Task
+
+	column 'Policy Area'
+		dataType: string
+		lineageTag: 2a107c2e-f45e-4fd8-afff-760b5d3dcfb1
+		summarizeBy: none
+		sourceColumn: Policy Area
+
+	column 'Comparable Area'
+		dataType: string
+		isHidden
+		lineageTag: b42f1d44-63cc-45e8-be83-7b03f6320a5c
+		summarizeBy: none
+		sourceColumn: Comparable Area
+
+	/// Short display name of Task, for chart labels only; no measure uses it.
+	column 'Task Short'
+		dataType: string
+		lineageTag: fd6bd36d-0e77-450e-abbc-792fdf2061c5
+		summarizeBy: none
+		sourceColumn: Task Short
+
+	partition Task = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Task.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Task Key", type text}, {"Task", type text}, {"Policy Area", type text}, {"Comparable Area", type text}}),
+				    Short = Table.AddColumn(Typed, "Task Short", each Record.FieldOrDefault([#"Council and civil registry" = "Council", #"Treasury and other general items" = "Treasury", #"Municipal fund grants" = "Municipal fund", #"Harbours and waterways" = "Harbours", #"Economic policy and support" = "Economic policy", #"Education (excl. buildings)" = "Education", #"Performing arts and participation" = "Performing arts", #"Libraries and media" = "Libraries", #"Green space and recreation" = "Green space", #"Community services and access" = "Community services", #"Sheltered and supported work" = "Supported work", #"Aids and home adaptations" = "Home aids", #"Adult support services" = "Adult support", #"Youth care services" = "Youth care", #"Adult shelter and protected living" = "Adult shelter", #"Environment and cemeteries" = "Environment", #"Land development (housing)" = "Land for housing", #"Planning, housing and building" = "Planning, building", #"Roads and parking" = "Roads"], [Task], [Task]), type text)
+				in
+				    Short
+

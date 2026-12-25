@@ -1,0 +1,41 @@
+/// Inhabitants on 1 January per year and municipality; only municipalities with both reports.
+table Population
+	lineageTag: a6aaf97e-a56f-4744-982a-c9190a70234b
+
+	/// Municipalities with both reports.
+	measure Municipalities = DISTINCTCOUNT ( Population[Municipality Code] )
+		formatString: #,0
+		lineageTag: 594607bf-e9bb-4f09-9480-e512c5195150
+
+	column Year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9d1c200c-d177-4823-80a2-cc349ad7ff49
+		summarizeBy: none
+		sourceColumn: Year
+
+	column 'Municipality Code'
+		dataType: string
+		isHidden
+		lineageTag: a2ec2215-30ac-4214-8151-316017ab3164
+		summarizeBy: none
+		sourceColumn: Municipality Code
+
+	column Population
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b2faadc1-6545-42b3-bab6-a79eb961d144
+		summarizeBy: none
+		sourceColumn: Population
+
+	partition Population = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Population.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Year", Int64.Type}, {"Municipality Code", type text}, {"Population", Int64.Type}})
+				in
+				    Typed
+

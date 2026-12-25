@@ -1,0 +1,19 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table Year
+ref table Municipality
+ref table 'Comparable Area'
+ref table Task
+ref table 'Cost Type'
+ref table 'Budget Lines'
+ref table Population
+ref table 'Line History'
+

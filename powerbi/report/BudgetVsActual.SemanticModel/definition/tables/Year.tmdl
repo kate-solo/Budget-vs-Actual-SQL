@@ -1,0 +1,28 @@
+/// One row per budget year, 2021-2025.
+table Year
+	lineageTag: 8f6b901f-b3fe-498b-aa4a-e5101a9c3ea5
+
+	column Year
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: a6611b52-69fd-498c-86e3-078f7b217514
+		summarizeBy: none
+		sourceColumn: Year
+
+	column 'Year Start'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f61bf438-636c-48fb-9529-685598bf05cf
+		summarizeBy: none
+		sourceColumn: Year Start
+
+	partition Year = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Year.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Year", Int64.Type}, {"Year Start", type date}})
+				in
+				    Typed
+

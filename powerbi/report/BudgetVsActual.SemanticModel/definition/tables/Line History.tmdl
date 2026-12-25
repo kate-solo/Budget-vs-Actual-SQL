@@ -1,0 +1,87 @@
+/// Spending only: three-year window (that year and the two before) per municipality and comparable area.
+table 'Line History'
+	lineageTag: fd300824-2608-4cab-b700-9b8e5a7aa47a
+
+	/// Share of the three-year budget on lines that missed by 5% or more in the same direction three years running.
+	measure 'Repeat Miss Share' =
+			IF (
+			    HASONEVALUE ( 'Year'[Year] ) && NOT ISFILTERED ( 'Cost Type' ) && NOT ISFILTERED ( Task ),
+			    DIVIDE (
+			        CALCULATE (
+			            SUM ( 'Line History'[Budget 3Y EUR] ),
+			            'Line History'[Is Repeat Miss] = TRUE ()
+			        ),
+			        SUM ( 'Line History'[Budget 3Y EUR] )
+			    )
+			)
+		formatString: 0%
+		lineageTag: eaf86d79-423f-43e7-a312-f19b100e5354
+
+	/// Same as Repeat Miss Share, overspending only.
+	measure 'Repeat Overspend Share' =
+			IF (
+			    HASONEVALUE ( 'Year'[Year] ) && NOT ISFILTERED ( 'Cost Type' ) && NOT ISFILTERED ( Task ),
+			    DIVIDE (
+			        CALCULATE (
+			            SUM ( 'Line History'[Budget 3Y EUR] ),
+			            'Line History'[Is Repeat Miss] = TRUE (),
+			            'Line History'[Direction] = 1
+			        ),
+			        SUM ( 'Line History'[Budget 3Y EUR] )
+			    )
+			)
+		formatString: 0%
+		lineageTag: f01342f4-fc52-45c8-8909-f9abbe1fd6c8
+
+	column Year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8bb006dc-571c-4a5b-92fe-da4d67c7fe59
+		summarizeBy: none
+		sourceColumn: Year
+
+	column 'Municipality Code'
+		dataType: string
+		isHidden
+		lineageTag: b991c6d2-4143-4e86-aed8-7251d40c40e9
+		summarizeBy: none
+		sourceColumn: Municipality Code
+
+	column 'Comparable Area'
+		dataType: string
+		isHidden
+		lineageTag: ba2c1658-b565-4785-ab6e-437c217fe308
+		summarizeBy: none
+		sourceColumn: Comparable Area
+
+	column 'Budget 3Y EUR'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1b8583bf-7984-4b5c-845b-a23f4a1bf1a6
+		summarizeBy: none
+		sourceColumn: Budget 3Y EUR
+
+	column 'Is Repeat Miss'
+		dataType: boolean
+		lineageTag: 0b2f0aff-3d22-48d3-ac00-d7ae5990cd25
+		summarizeBy: none
+		sourceColumn: Is Repeat Miss
+
+	column Direction
+		dataType: int64
+		formatString: 0
+		lineageTag: d4993a3f-8978-47fa-97ad-72e333125a50
+		summarizeBy: none
+		sourceColumn: Direction
+
+	partition 'Line History' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Line History.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Year", Int64.Type}, {"Municipality Code", type text}, {"Comparable Area", type text}, {"Budget 3Y EUR", Int64.Type}, {"Is Repeat Miss", type logical}, {"Direction", Int64.Type}})
+				in
+				    Typed
+
